@@ -1,0 +1,1753 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GhTelekom — Bome nKomo</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f0d09;
+        --warm: #171410;
+        --card: #1a1710;
+        --rim: #252015;
+        --border: #2e2820;
+        --b2: #3d3525;
+        --text: #e8dfc8;
+        --muted: #6b5f45;
+        --dim: #332d20;
+        --gold: #f0b429;
+        --gold2: #c8902a;
+        --amber: #ff8c00;
+        --green: #2ecc71;
+        --teal: #00b894;
+        --red: #e74c3c;
+        --blue: #3498db;
+        --serif: "DM Serif Display", serif;
+        --mono: "DM Mono", monospace;
+        --sans: "DM Sans", sans-serif;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        opacity: 0.5;
+      }
+
+      /* ── SCROLLBAR ── */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 2px;
+      }
+
+      /* ── NAV ── */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 40px;
+        background: rgba(15, 13, 9, 0.88);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        transition: padding 0.3s;
+      }
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .nav-logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--bg);
+        letter-spacing: -0.02em;
+      }
+      .nav-name {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--text);
+        letter-spacing: 0.08em;
+      }
+      .nav-slogan {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .nav-links {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+      }
+      .nav-links a {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        letter-spacing: 0.05em;
+        transition: all 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+        background: var(--rim);
+      }
+      .nav-cta {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--bg);
+        background: var(--gold);
+        padding: 8px 18px;
+        border-radius: 6px;
+        letter-spacing: 0.08em;
+        transition: all 0.2s;
+        text-decoration: none;
+      }
+      .nav-cta:hover {
+        background: var(--amber);
+        transform: translateY(-1px);
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 120px 40px 80px;
+        position: relative;
+        z-index: 1;
+        background-image:
+          radial-gradient(
+            ellipse 60% 60% at 80% 50%,
+            rgba(240, 180, 41, 0.07) 0%,
+            transparent 65%
+          ),
+          radial-gradient(
+            ellipse 40% 40% at 20% 80%,
+            rgba(46, 204, 113, 0.04) 0%,
+            transparent 60%
+          );
+      }
+      .hero-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .hero-left {
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--gold);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border: 1px solid rgba(240, 180, 41, 0.2);
+        border-radius: 99px;
+        background: rgba(240, 180, 41, 0.05);
+        margin-bottom: 28px;
+      }
+      .hero-eyebrow::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+        animation: pulse-dot 2s ease-in-out infinite;
+      }
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.7);
+        }
+      }
+      .hero-h1 {
+        font-family: var(--serif);
+        font-size: clamp(48px, 5.5vw, 76px);
+        line-height: 1.02;
+        letter-spacing: -0.01em;
+        margin-bottom: 12px;
+        animation: fade-up 0.8s ease both;
+      }
+      .hero-h1 em {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .hero-slogan {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: clamp(20px, 2vw, 26px);
+        color: var(--muted);
+        margin-bottom: 24px;
+        letter-spacing: 0.01em;
+        animation: fade-up 0.8s 0.1s ease both;
+      }
+      .hero-desc {
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 480px;
+        line-height: 1.75;
+        margin-bottom: 40px;
+        animation: fade-up 0.8s 0.2s ease both;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        animation: fade-up 0.8s 0.3s ease both;
+      }
+      .btn-primary {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        color: var(--bg);
+        background: var(--gold);
+        padding: 13px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow:
+          0 0 0 1px rgba(240, 180, 41, 0.3),
+          0 8px 24px rgba(240, 180, 41, 0.15);
+      }
+      .btn-primary:hover {
+        background: var(--amber);
+        transform: translateY(-2px);
+        box-shadow:
+          0 0 0 1px rgba(255, 140, 0, 0.4),
+          0 12px 32px rgba(255, 140, 0, 0.2);
+      }
+      .btn-secondary {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        color: var(--text);
+        background: transparent;
+        padding: 13px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+      }
+      .btn-secondary:hover {
+        border-color: var(--b2);
+        background: var(--rim);
+      }
+
+      /* Hero right — terminal mockup */
+      .hero-terminal {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow:
+          0 0 0 1px rgba(240, 180, 41, 0.05),
+          0 40px 80px rgba(0, 0, 0, 0.6);
+        animation: fade-up 0.8s 0.4s ease both;
+      }
+      .term-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 16px;
+        background: var(--warm);
+        border-bottom: 1px solid var(--border);
+      }
+      .term-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .term-title {
+        flex: 1;
+        text-align: center;
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+      }
+      .term-body {
+        padding: 24px;
+        font-family: var(--mono);
+        font-size: 12px;
+        line-height: 2;
+      }
+      .term-line {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 4px;
+      }
+      .tl-prompt {
+        color: var(--gold);
+      }
+      .tl-cmd {
+        color: var(--text);
+      }
+      .tl-out {
+        color: var(--muted);
+      }
+      .tl-ok {
+        color: var(--green);
+      }
+      .tl-val {
+        color: var(--teal);
+      }
+      .tl-highlight {
+        color: var(--gold);
+      }
+      .cursor {
+        display: inline-block;
+        width: 8px;
+        height: 14px;
+        background: var(--gold);
+        animation: blink 1s step-end infinite;
+        vertical-align: middle;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* ── SECTION BASE ── */
+      .section {
+        padding: 100px 40px;
+        position: relative;
+        z-index: 1;
+      }
+      .section-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .eyebrow::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .sec-title {
+        font-family: var(--serif);
+        font-size: clamp(30px, 3.5vw, 46px);
+        line-height: 1.1;
+        margin-bottom: 12px;
+      }
+      .sec-title em {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .sec-sub {
+        font-size: 15px;
+        color: var(--muted);
+        max-width: 560px;
+        line-height: 1.75;
+        margin-bottom: 56px;
+      }
+
+      /* ── HOW IT WORKS ── */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .step {
+        background: var(--card);
+        padding: 36px 28px;
+        position: relative;
+        transition: background 0.2s;
+      }
+      .step:hover {
+        background: var(--rim);
+      }
+      .step-num {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.15em;
+        margin-bottom: 20px;
+      }
+      .step-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: rgba(240, 180, 41, 0.08);
+        border: 1px solid rgba(240, 180, 41, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-bottom: 20px;
+      }
+      .step-title {
+        font-family: var(--serif);
+        font-size: 20px;
+        margin-bottom: 8px;
+      }
+      .step-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .step-connector {
+        position: absolute;
+        top: 50%;
+        right: -1px;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--rim);
+        border: 1px solid var(--b2);
+        border-radius: 50%;
+        transform: translateY(-50%);
+        font-size: 10px;
+        color: var(--gold);
+        z-index: 2;
+      }
+
+      /* ── FEATURES GRID ── */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 0;
+      }
+      .feat {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+        transition: all 0.2s;
+        cursor: default;
+      }
+      .feat:hover {
+        border-color: var(--b2);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+      }
+      .feat-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        margin-bottom: 16px;
+      }
+      .feat-title {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .feat-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .feat-tag {
+        display: inline-block;
+        margin-top: 12px;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        padding: 3px 10px;
+        border-radius: 4px;
+      }
+
+      /* ── PRICING ── */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .plan {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 36px 28px;
+        position: relative;
+        transition: all 0.2s;
+      }
+      .plan:hover {
+        border-color: var(--b2);
+      }
+      .plan.featured {
+        border-color: var(--gold2);
+        background: linear-gradient(160deg, #1e1900 0%, var(--card) 100%);
+        box-shadow:
+          0 0 0 1px rgba(240, 180, 41, 0.1),
+          0 20px 60px rgba(0, 0, 0, 0.4);
+      }
+      .plan-badge {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        color: var(--bg);
+        background: var(--gold);
+        padding: 4px 16px;
+        border-radius: 99px;
+        white-space: nowrap;
+      }
+      .plan-name {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .plan-price {
+        font-family: var(--serif);
+        font-size: 44px;
+        color: var(--gold);
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .plan-price span {
+        font-size: 16px;
+        font-family: var(--sans);
+        color: var(--muted);
+      }
+      .plan-period {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 28px;
+      }
+      .plan-divider {
+        height: 1px;
+        background: var(--border);
+        margin-bottom: 24px;
+      }
+      .plan-features {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 32px;
+      }
+      .plan-features li {
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .plan-features li::before {
+        content: "✓";
+        color: var(--green);
+        font-family: var(--mono);
+        font-size: 11px;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+      .plan-features li.no {
+        color: var(--dim);
+      }
+      .plan-features li.no::before {
+        content: "—";
+        color: var(--dim);
+      }
+      .plan-btn {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-align: center;
+        text-decoration: none;
+        transition: all 0.2s;
+        border: 1px solid var(--border);
+        color: var(--text);
+        background: transparent;
+        cursor: pointer;
+      }
+      .plan-btn:hover {
+        border-color: var(--b2);
+        background: var(--rim);
+      }
+      .plan-btn.gold {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--bg);
+      }
+      .plan-btn.gold:hover {
+        background: var(--amber);
+      }
+
+      /* ── STATS BAND ── */
+      .stats-band {
+        background: var(--warm);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 60px 40px;
+        position: relative;
+        z-index: 1;
+        background-image: radial-gradient(
+          ellipse 80% 100% at 50% 50%,
+          rgba(240, 180, 41, 0.04) 0%,
+          transparent 70%
+        );
+      }
+      .stats-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .stat {
+        padding: 36px 28px;
+        border-right: 1px solid var(--border);
+        background: var(--card);
+      }
+      .stat:last-child {
+        border-right: none;
+      }
+      .stat-val {
+        font-family: var(--serif);
+        font-size: 42px;
+        color: var(--gold);
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+      .stat-label {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .stat-desc {
+        font-size: 12px;
+        color: var(--dim);
+        margin-top: 4px;
+      }
+
+      /* ── TESTIMONIALS ── */
+      .testimonials {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .testi {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+      }
+      .testi-quote {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 16px;
+        line-height: 1.65;
+        color: var(--text);
+        margin-bottom: 20px;
+      }
+      .testi-quote em {
+        color: var(--gold);
+        font-style: normal;
+      }
+      .testi-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .testi-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+        flex-shrink: 0;
+      }
+      .testi-name {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .testi-role {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* ── FAQ ── */
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .faq-item {
+        background: var(--card);
+      }
+      .faq-q {
+        font-size: 14px;
+        font-weight: 500;
+        padding: 20px 24px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.15s;
+        user-select: none;
+      }
+      .faq-q:hover {
+        background: var(--rim);
+      }
+      .faq-q::after {
+        content: "+";
+        font-family: var(--mono);
+        font-size: 18px;
+        color: var(--muted);
+        transition: transform 0.2s;
+      }
+      .faq-item.open .faq-q::after {
+        transform: rotate(45deg);
+      }
+      .faq-a {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.75;
+        padding: 0 24px;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+      .faq-item.open .faq-a {
+        max-height: 200px;
+        padding: 0 24px 20px;
+      }
+
+      /* ── CTA SECTION ── */
+      .cta-section {
+        padding: 100px 40px;
+        position: relative;
+        z-index: 1;
+      }
+      .cta-box {
+        max-width: 1100px;
+        margin: 0 auto;
+        background: linear-gradient(135deg, #1e1900 0%, #120f00 100%);
+        border: 1px solid var(--gold2);
+        border-radius: 20px;
+        padding: 72px 60px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-box::before {
+        content: "";
+        position: absolute;
+        top: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(240, 180, 41, 0.1) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .cta-eyebrow {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--gold2);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+      .cta-title {
+        font-family: var(--serif);
+        font-size: clamp(32px, 4vw, 52px);
+        line-height: 1.1;
+        margin-bottom: 16px;
+      }
+      .cta-title em {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .cta-sub {
+        font-size: 16px;
+        color: var(--muted);
+        margin-bottom: 40px;
+        max-width: 560px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.7;
+      }
+      .cta-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      /* ── FOOTER ── */
+      .footer {
+        border-top: 1px solid var(--border);
+        padding: 60px 40px 40px;
+        position: relative;
+        z-index: 1;
+      }
+      .footer-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 60px;
+        margin-bottom: 48px;
+      }
+      .footer-brand-name {
+        font-family: var(--mono);
+        font-size: 14px;
+        color: var(--text);
+        letter-spacing: 0.08em;
+        margin-bottom: 4px;
+      }
+      .footer-brand-slogan {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .footer-brand-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.7;
+        max-width: 280px;
+      }
+      .footer-col-title {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .footer-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .footer-links a {
+        font-size: 13px;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      .footer-links a:hover {
+        color: var(--gold);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--border);
+        padding-top: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .footer-note {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--dim);
+        letter-spacing: 0.05em;
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes fade-up {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 900px) {
+        .nav {
+          padding: 14px 20px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+        .hero-terminal {
+          display: none;
+        }
+        .section {
+          padding: 72px 20px;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .features {
+          grid-template-columns: 1fr 1fr;
+        }
+        .pricing-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats-inner {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stat {
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+        .testimonials {
+          grid-template-columns: 1fr;
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hero {
+          padding: 100px 20px 60px;
+        }
+        .cta-box {
+          padding: 48px 24px;
+        }
+        .footer {
+          padding: 48px 20px 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav class="nav">
+      <div class="nav-brand">
+        <div class="nav-logo">GH</div>
+        <div>
+          <div class="nav-name">GhTelekom</div>
+          <div class="nav-slogan">Bome nKomo</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a href="#pricing" class="nav-cta">GET ACCESS</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="hero-eyebrow">Germany → Ghana · Instant · Clear</div>
+          <h1 class="hero-h1">Your voice,<br /><em>home in seconds.</em></h1>
+          <div class="hero-slogan">Bome nKomo — "Your Call"</div>
+          <p class="hero-desc">
+            Premium VoIP calling from Germany directly to Ghana. Crystal-clear
+            HD audio, zero setup, no contracts. Buy minutes, get a link, start
+            talking.
+          </p>
+          <div class="hero-actions">
+            <a href="#pricing" class="btn-primary">Buy minutes →</a>
+            <a href="#how" class="btn-secondary">See how it works</a>
+          </div>
+        </div>
+        <div class="hero-terminal">
+          <div class="term-bar">
+            <div class="term-dot" style="background: #e74c3c"></div>
+            <div class="term-dot" style="background: #f0b429"></div>
+            <div class="term-dot" style="background: #2ecc71"></div>
+            <div class="term-title">GhTelekom // session active</div>
+          </div>
+          <div class="term-body">
+            <div class="term-line">
+              <span class="tl-prompt">›</span
+              ><span class="tl-cmd">session.verify("+4917612345678")</span>
+            </div>
+            <div class="term-line">
+              <span class="tl-prompt"></span
+              ><span class="tl-ok">✓ authenticated</span>
+            </div>
+            <div class="term-line" style="margin-top: 8px">
+              <span class="tl-prompt">›</span
+              ><span class="tl-cmd">session.status()</span>
+            </div>
+            <div class="term-line">
+              <span class="tl-prompt"></span
+              ><span class="tl-out">minutes_remaining: </span
+              ><span class="tl-highlight">12:44</span>
+            </div>
+            <div class="term-line">
+              <span class="tl-prompt"></span
+              ><span class="tl-out">network: </span
+              ><span class="tl-ok">ready</span>
+            </div>
+            <div class="term-line">
+              <span class="tl-prompt"></span
+              ><span class="tl-out">quality: </span
+              ><span class="tl-val">HD Voice</span>
+            </div>
+            <div class="term-line" style="margin-top: 8px">
+              <span class="tl-prompt">›</span
+              ><span class="tl-cmd">call("+233549065144")</span>
+            </div>
+            <div class="term-line">
+              <span class="tl-prompt"></span
+              ><span class="tl-out">dialling </span
+              ><span class="tl-val">+233 549 065 144</span>
+            </div>
+            <div class="term-line">
+              <span class="tl-prompt"></span
+              ><span class="tl-ok">✓ connected </span
+              ><span class="tl-out">· 00:07</span><span class="cursor"></span>
+            </div>
+            <div
+              style="
+                margin-top: 20px;
+                padding: 12px;
+                background: rgba(46, 204, 113, 0.05);
+                border: 1px solid rgba(46, 204, 113, 0.15);
+                border-radius: 8px;
+              "
+            >
+              <div
+                style="
+                  font-family: var(--mono);
+                  font-size: 10px;
+                  color: var(--muted);
+                  margin-bottom: 6px;
+                "
+              >
+                LIVE CALL
+              </div>
+              <div
+                style="
+                  font-family: var(--mono);
+                  font-size: 22px;
+                  color: var(--green);
+                  letter-spacing: 0.05em;
+                "
+                id="timer-display"
+              >
+                00:07
+              </div>
+              <div
+                style="display: flex; gap: 4px; margin-top: 8px"
+                id="audio-bars"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="section-inner">
+        <div class="eyebrow">01 · Process</div>
+        <h2 class="sec-title">Three steps.<br /><em>One conversation.</em></h2>
+        <p class="sec-sub">
+          No app downloads. No SIP configuration. No accounts. Just pay, receive
+          a link, and call.
+        </p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">STEP 01</div>
+            <div class="step-icon">💸</div>
+            <div class="step-title">You pay, we send</div>
+            <div class="step-desc">
+              Transfer your payment via PayPal, MoMo, or bank transfer. Tell us
+              how many minutes you need and the phone number you want to call.
+            </div>
+            <div class="step-connector">→</div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 02</div>
+            <div class="step-icon">🔗</div>
+            <div class="step-title">Get your private link</div>
+            <div class="step-desc">
+              Within minutes, you receive a unique, secure link. It's bound to
+              your phone number — only you can use it. No credentials, no setup.
+            </div>
+            <div class="step-connector">→</div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 03</div>
+            <div class="step-icon">📞</div>
+            <div class="step-title">Open link, dial, talk</div>
+            <div class="step-desc">
+              Open the link in any browser, verify with your number, and dial
+              any Ghanaian or German number. HD Voice, live timer, auto-ends
+              when time runs out.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BAND -->
+    <div class="stats-band">
+      <div class="stats-inner">
+        <div class="stat reveal">
+          <div class="stat-val">~$0.08</div>
+          <div class="stat-label">per minute</div>
+          <div class="stat-desc">Ghana mobile rate</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-val">&lt;5s</div>
+          <div class="stat-label">connection time</div>
+          <div class="stat-desc">Germany → Ghana</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-val">HD</div>
+          <div class="stat-label">voice quality</div>
+          <div class="stat-desc">Telnyx WebRTC</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-val">0</div>
+          <div class="stat-label">apps to install</div>
+          <div class="stat-desc">Browser only</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="section-inner">
+        <div class="eyebrow">02 · Features</div>
+        <h2 class="sec-title">
+          Built for the<br /><em>diaspora experience.</em>
+        </h2>
+        <p class="sec-sub">
+          Every detail designed for Ghanaians calling home from Europe.
+        </p>
+        <div class="features">
+          <div class="feat reveal">
+            <div
+              class="feat-icon"
+              style="
+                background: rgba(240, 180, 41, 0.08);
+                border: 1px solid rgba(240, 180, 41, 0.15);
+              "
+            >
+              🔒
+            </div>
+            <div class="feat-title">Anonymous sessions</div>
+            <div class="feat-desc">
+              Your link is private. No account, no profile, no stored call
+              history beyond your session. Verified by your phone number,
+              nothing else.
+            </div>
+            <div
+              class="feat-tag"
+              style="
+                background: rgba(240, 180, 41, 0.08);
+                color: var(--gold);
+                border: 1px solid rgba(240, 180, 41, 0.2);
+              "
+            >
+              Privacy first
+            </div>
+          </div>
+          <div class="feat reveal">
+            <div
+              class="feat-icon"
+              style="
+                background: rgba(46, 204, 113, 0.08);
+                border: 1px solid rgba(46, 204, 113, 0.15);
+              "
+            >
+              ⏱
+            </div>
+            <div class="feat-title">Live countdown timer</div>
+            <div class="feat-desc">
+              See exactly how many minutes remain. Call auto-ends when time runs
+              out — no surprise charges, no overages. Buy more time with one
+              message.
+            </div>
+            <div
+              class="feat-tag"
+              style="
+                background: rgba(46, 204, 113, 0.08);
+                color: var(--green);
+                border: 1px solid rgba(46, 204, 113, 0.2);
+              "
+            >
+              No surprises
+            </div>
+          </div>
+          <div class="feat reveal">
+            <div
+              class="feat-icon"
+              style="
+                background: rgba(52, 152, 219, 0.08);
+                border: 1px solid rgba(52, 152, 219, 0.15);
+              "
+            >
+              🎙
+            </div>
+            <div class="feat-title">HD voice clarity</div>
+            <div class="feat-desc">
+              WebRTC HD audio over Telnyx infrastructure. Mute, hold, DTMF tones
+              — everything you'd expect from a full phone system, in a browser
+              tab.
+            </div>
+            <div
+              class="feat-tag"
+              style="
+                background: rgba(52, 152, 219, 0.08);
+                color: var(--blue);
+                border: 1px solid rgba(52, 152, 219, 0.2);
+              "
+            >
+              Studio quality
+            </div>
+          </div>
+          <div class="feat reveal">
+            <div
+              class="feat-icon"
+              style="
+                background: rgba(0, 184, 148, 0.08);
+                border: 1px solid rgba(0, 184, 148, 0.15);
+              "
+            >
+              🇬🇭
+            </div>
+            <div class="feat-title">Ghana-first dialling</div>
+            <div class="feat-desc">
+              Dial in local format — 0549 065 144 automatically becomes +233 549
+              065 144. Recents tab shows your full call history with flag emojis
+              and durations.
+            </div>
+            <div
+              class="feat-tag"
+              style="
+                background: rgba(0, 184, 148, 0.08);
+                color: var(--teal);
+                border: 1px solid rgba(0, 184, 148, 0.2);
+              "
+            >
+              Local smart-dial
+            </div>
+          </div>
+          <div class="feat reveal">
+            <div
+              class="feat-icon"
+              style="
+                background: rgba(155, 89, 182, 0.08);
+                border: 1px solid rgba(155, 89, 182, 0.15);
+              "
+            >
+              📲
+            </div>
+            <div class="feat-title">Request more minutes</div>
+            <div class="feat-desc">
+              Mid-conversation need more time? Send a request from the Credit
+              tab. We get notified, top up your session, and the timer extends
+              seamlessly.
+            </div>
+            <div
+              class="feat-tag"
+              style="
+                background: rgba(155, 89, 182, 0.08);
+                color: #9b59b6;
+                border: 1px solid rgba(155, 89, 182, 0.2);
+              "
+            >
+              Flexible top-up
+            </div>
+          </div>
+          <div class="feat reveal">
+            <div
+              class="feat-icon"
+              style="
+                background: rgba(231, 76, 60, 0.08);
+                border: 1px solid rgba(231, 76, 60, 0.15);
+              "
+            >
+              ⚡
+            </div>
+            <div class="feat-title">Instant revoke control</div>
+            <div class="feat-desc">
+              As a provider, we can instantly revoke any session if needed.
+              Customers are notified in real time via push — the call ends
+              gracefully with a clear message.
+            </div>
+            <div
+              class="feat-tag"
+              style="
+                background: rgba(231, 76, 60, 0.08);
+                color: var(--red);
+                border: 1px solid rgba(231, 76, 60, 0.2);
+              "
+            >
+              Admin control
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <div class="section-inner">
+        <div class="eyebrow">03 · Pricing</div>
+        <h2 class="sec-title">Simple.<br /><em>Pay for what you use.</em></h2>
+        <p class="sec-sub">
+          No subscriptions. No hidden fees. Top up when you need it, use it when
+          you want it.
+        </p>
+        <div class="pricing-grid">
+          <div class="plan reveal">
+            <div class="plan-name">Starter</div>
+            <div class="plan-price">€2<span>.00</span></div>
+            <div class="plan-period">one-time · no expiry</div>
+            <div class="plan-divider"></div>
+            <ul class="plan-features">
+              <li>~22 minutes to Ghana</li>
+              <li>HD Voice quality</li>
+              <li>Private session link</li>
+              <li>Call history tab</li>
+              <li class="no">Bonus minutes</li>
+              <li class="no">Priority support</li>
+            </ul>
+            <a
+              href="mailto:contact@ghtelekom.com?subject=Starter%20Plan"
+              class="plan-btn"
+              >Contact to buy</a
+            >
+          </div>
+          <div class="plan featured reveal">
+            <div class="plan-badge">MOST POPULAR</div>
+            <div class="plan-name">Talk Pack</div>
+            <div class="plan-price">€5<span>.00</span></div>
+            <div class="plan-period">one-time · no expiry</div>
+            <div class="plan-divider"></div>
+            <ul class="plan-features">
+              <li>~60 minutes to Ghana</li>
+              <li>HD Voice quality</li>
+              <li>Private session link</li>
+              <li>Call history tab</li>
+              <li>+5 bonus minutes</li>
+              <li class="no">Priority support</li>
+            </ul>
+            <a
+              href="mailto:contact@ghtelekom.com?subject=Talk%20Pack"
+              class="plan-btn gold"
+              >Contact to buy</a
+            >
+          </div>
+          <div class="plan reveal">
+            <div class="plan-name">Family Bundle</div>
+            <div class="plan-price">€10<span>.00</span></div>
+            <div class="plan-period">one-time · no expiry</div>
+            <div class="plan-divider"></div>
+            <ul class="plan-features">
+              <li>~120 minutes to Ghana</li>
+              <li>HD Voice quality</li>
+              <li>Private session link</li>
+              <li>Call history tab</li>
+              <li>+15 bonus minutes</li>
+              <li>Priority support</li>
+            </ul>
+            <a
+              href="mailto:contact@ghtelekom.com?subject=Family%20Bundle"
+              class="plan-btn"
+              >Contact to buy</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" style="padding-top: 0">
+      <div class="section-inner">
+        <div class="eyebrow">04 · Stories</div>
+        <h2 class="sec-title">What callers say</h2>
+        <div class="testimonials">
+          <div class="testi reveal">
+            <div class="testi-quote">
+              "The quality is <em>unbelievably clear</em>. My mother thought I
+              was calling from next door, not Berlin. No app, just a link —
+              that's genius."
+            </div>
+            <div class="testi-author">
+              <div
+                class="testi-avatar"
+                style="background: rgba(240, 180, 41, 0.1); color: var(--gold)"
+              >
+                AK
+              </div>
+              <div>
+                <div class="testi-name">Abena K.</div>
+                <div class="testi-role">Berlin · calls Kumasi weekly</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi reveal">
+            <div class="testi-quote">
+              "I've tried WhatsApp, Skype, everything. GhTelekom is the only one
+              that works reliably when my father is in Takoradi with poor
+              internet."
+            </div>
+            <div class="testi-author">
+              <div
+                class="testi-avatar"
+                style="background: rgba(46, 204, 113, 0.1); color: var(--green)"
+              >
+                KO
+              </div>
+              <div>
+                <div class="testi-name">Kwame O.</div>
+                <div class="testi-role">Frankfurt · calls Takoradi</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi reveal">
+            <div class="testi-quote">
+              "The timer is a great feature. I know exactly when I'm running out
+              — no bill shock. And the <em>request more time button</em> saved
+              me mid-conversation."
+            </div>
+            <div class="testi-author">
+              <div
+                class="testi-avatar"
+                style="background: rgba(0, 184, 148, 0.1); color: var(--teal)"
+              >
+                EA
+              </div>
+              <div>
+                <div class="testi-name">Efua A.</div>
+                <div class="testi-role">Munich · calls Accra</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" style="padding-top: 0">
+      <div class="section-inner">
+        <div class="eyebrow">05 · Questions</div>
+        <h2 class="sec-title">Common questions</h2>
+        <p class="sec-sub">
+          Everything you need to know before your first call.
+        </p>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              How do I get my session link?
+            </div>
+            <div class="faq-a">
+              After payment, we manually verify and send your unique session
+              link within minutes. The link is tied to the phone number you give
+              us — only that number can activate it. No account needed.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              Can I call any number in Ghana?
+            </div>
+            <div class="faq-a">
+              Yes — any mobile or landline in Ghana (+233), including MTN,
+              Vodafone, AirtelTigo. You can also dial German numbers (+49). Dial
+              in local or international format — the system normalises
+              automatically.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              What happens when my minutes run out?
+            </div>
+            <div class="faq-a">
+              The call ends automatically and you see a clear "session complete"
+              screen. You get a warning when you're under 1 minute. You can
+              request more time through the Credit tab before you run out —
+              we'll extend your session if approved.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              Do my minutes expire?
+            </div>
+            <div class="faq-a">
+              Only if you set an expiry when purchasing. By default, your
+              session link remains active indefinitely — but we recommend using
+              it within a week. Unused minutes are non-refundable after 30 days.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              What do I need to make a call?
+            </div>
+            <div class="faq-a">
+              Any modern browser with a microphone — on mobile or desktop. No
+              app downloads, no plugins, no SIP configuration. Just open the
+              link, enter your number, and call.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">How do I pay?</div>
+            <div class="faq-a">
+              We accept PayPal, bank transfer (IBAN), and MTN Mobile Money.
+              Contact us via email or WhatsApp to arrange payment — we set up
+              your session manually within minutes of confirmation.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <div class="cta-box">
+        <div class="cta-eyebrow">Ready to call home?</div>
+        <h2 class="cta-title">Your family is<br /><em>one link away.</em></h2>
+        <p class="cta-sub">
+          Pay once, get your private link, and be talking to Accra in under 5
+          minutes. No contracts, no setup, no apps.
+        </p>
+        <div class="cta-actions">
+          <a
+            href="mailto:contact@ghtelekom.com?subject=I%20want%20to%20make%20a%20call"
+            class="btn-primary"
+            >Get started →</a
+          >
+          <a href="https://wa.me/491234567890" class="btn-secondary"
+            >WhatsApp us</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand-name">GhTelekom</div>
+            <div class="footer-brand-slogan">Bome nKomo</div>
+            <p class="footer-brand-desc">
+              Premium calling from the German diaspora to Ghana. Clear voice,
+              fair prices, no friction.
+            </p>
+          </div>
+          <div>
+            <div class="footer-col-title">Product</div>
+            <ul class="footer-links">
+              <li><a href="#how">How it works</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">Destinations</div>
+            <ul class="footer-links">
+              <li><a href="#">Accra</a></li>
+              <li><a href="#">Kumasi</a></li>
+              <li><a href="#">Takoradi</a></li>
+              <li><a href="#">Tamale</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">Contact</div>
+            <ul class="footer-links">
+              <li><a href="mailto:contact@ghtelekom.com">Email us</a></li>
+              <li><a href="#">WhatsApp</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-note">
+            © 2026 GhTelekom · Germany → Ghana ·
+            <em style="font-family: var(--serif); font-style: italic"
+              >Bome nKomo</em
+            >
+          </div>
+          <div class="footer-note">
+            Powered by Telnyx · Built with care for the diaspora
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // FAQ toggle
+      function toggleFaq(el) {
+        const item = el.parentElement;
+        const isOpen = item.classList.contains("open");
+        document
+          .querySelectorAll(".faq-item")
+          .forEach((i) => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      }
+
+      // Scroll reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      // Live call timer animation in hero
+      let secs = 7;
+      const timerEl = document.getElementById("timer-display");
+      const barsEl = document.getElementById("audio-bars");
+
+      // Audio bars
+      function makeBars() {
+        if (!barsEl) return;
+        barsEl.innerHTML = "";
+        for (let i = 0; i < 16; i++) {
+          const b = document.createElement("div");
+          b.style.cssText = `width:3px;background:rgba(46,204,113,0.5);border-radius:1px;transition:height 0.15s;`;
+          barsEl.appendChild(b);
+        }
+      }
+      makeBars();
+
+      setInterval(() => {
+        secs++;
+        if (timerEl) {
+          const m = String(Math.floor(secs / 60)).padStart(2, "0");
+          const s = String(secs % 60).padStart(2, "0");
+          timerEl.textContent = m + ":" + s;
+        }
+        // Animate bars
+        if (barsEl) {
+          barsEl.querySelectorAll("div").forEach((b) => {
+            const h = 4 + Math.random() * 18;
+            b.style.height = h + "px";
+          });
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
